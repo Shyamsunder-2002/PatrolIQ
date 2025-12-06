@@ -1,0 +1,75 @@
+# PatrolIQ Configuration File
+
+# Data Configuration
+data:
+  raw_path: "data/raw/Crimes_-_2001_to_Present_20251205.csv"
+  processed_path: "data/processed"
+  sample_size: 500000
+  random_seed: 42
+
+# Feature Engineering
+features:
+  temporal:
+    - hour
+    - day_of_week
+    - month
+    - season
+    - is_weekend
+  geographic:
+    - latitude
+    - longitude
+    - district
+    - community_area
+  crime_severity_mapping:
+    HOMICIDE: 10
+    CRIM SEXUAL ASSAULT: 9
+    ROBBERY: 8
+    ASSAULT: 7
+    BATTERY: 6
+    BURGLARY: 6
+    THEFT: 5
+    MOTOR VEHICLE THEFT: 5
+    CRIMINAL DAMAGE: 4
+    DECEPTIVE PRACTICE: 4
+    NARCOTICS: 4
+    WEAPONS VIOLATION: 7
+    default: 3
+
+# Clustering Configuration
+clustering:
+  geographic:
+    kmeans:
+      n_clusters_range: [2, 15]  # Expanded range for better optimal K selection
+      random_state: 42
+    dbscan:
+      eps: 0.15  # Increased for better cluster detection on standardized data
+      min_samples: 10  # Decreased to find more clusters
+    hierarchical:
+      n_clusters: 8
+      linkage: "ward"
+  temporal:
+    kmeans:
+      n_clusters_range: [3, 5]
+      random_state: 42
+
+# Dimensionality Reduction
+dimensionality_reduction:
+  pca:
+    n_components: 5  # Increased to capture more variance
+    variance_threshold: 0.70
+  tsne:
+    n_components: 2
+    perplexity: 30
+    n_iter: 1000
+    random_state: 42
+
+# MLflow Configuration
+mlflow:
+  tracking_uri: "mlruns"
+  experiment_name: "PatrolIQ_Crime_Analysis"
+
+# Streamlit Configuration
+streamlit:
+  page_title: "PatrolIQ - Smart Safety Analytics"
+  page_icon: "🚔"
+  layout: "wide"
